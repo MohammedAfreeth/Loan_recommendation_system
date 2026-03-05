@@ -1,0 +1,1031 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Loan Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F3F5FA;
+            --s1: #FFFFFF;
+            --s2: #FFFFFF;
+            --s3: #EEF1F8;
+            --primary: #1D4ED8;
+            --primary-dim: rgba(29, 78, 216, 0.08);
+            --primary-border: rgba(29, 78, 216, 0.2);
+            --gold: #D97706;
+            --gold-dim: rgba(217, 119, 6, 0.08);
+            --gold-border: rgba(217, 119, 6, 0.3);
+            --teal: #059669;
+            --teal-dim: rgba(5, 150, 105, 0.08);
+            --teal-border: rgba(5, 150, 105, 0.3);
+            --red: #DC2626;
+            --red-dim: rgba(220, 38, 38, 0.08);
+            --red-border: rgba(220, 38, 38, 0.3);
+            --orange: #D97706;
+            --orange-dim: rgba(217, 119, 6, 0.08);
+            --text: #111827;
+            --text-2: #6B7280;
+            --text-3: #9CA3AF;
+            --border: rgba(0, 0, 0, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 0;
+            background-image:
+                radial-gradient(ellipse at 20% 0%, rgba(29, 78, 216, 0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(5, 150, 105, 0.04) 0%, transparent 50%);
+        }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            border-bottom: 1px solid var(--border);
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .topbar-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), #1E3A8A);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+
+        .topbar-brand {
+            font-size: 1.1em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .topbar-brand span {
+            color: var(--primary);
+        }
+
+        .topbar-tag {
+            margin-left: auto;
+            font-size: 0.72em;
+            color: var(--text-2);
+            background: var(--s2);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* ── PAGE LAYOUT ── */
+        .page-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        .page-header {
+            margin-bottom: 48px;
+        }
+
+        .page-header h1 {
+            font-size: 2.4em;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 .accent {
+            color: var(--gold);
+        }
+
+        .page-header p {
+            font-size: 0.95em;
+            color: var(--text-2);
+            line-height: 1.6;
+        }
+
+        /* ── STEP SECTION ── */
+        .step {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 2px;
+        }
+
+        .step-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 36px;
+            flex-shrink: 0;
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid var(--primary-border);
+            background: var(--primary-dim);
+            color: var(--primary);
+            font-size: 0.8em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-line {
+            flex: 1;
+            width: 1.5px;
+            background: var(--border);
+            margin: 6px 0;
+            min-height: 20px;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-bottom: 36px;
+        }
+
+        .step-title {
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .step-heading {
+            font-size: 1.15em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        /* ── PURPOSE TILES ── */
+        .purpose-tiles {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .purpose-tile {
+            background: var(--s1);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .purpose-tile:hover {
+            border-color: var(--primary-border);
+            background: var(--primary-dim);
+        }
+
+        .purpose-tile.active {
+            border-color: var(--primary);
+            background: var(--primary-dim);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+        }
+
+        .purpose-tile .tile-icon {
+            font-size: 1.6em;
+            margin-bottom: 6px;
+        }
+
+        .purpose-tile .tile-label {
+            font-size: 0.7em;
+            font-weight: 500;
+            color: var(--text-2);
+            line-height: 1.3;
+        }
+
+        .purpose-tile.active .tile-label {
+            color: var(--primary);
+        }
+
+        /* ── FORM ROW ── */
+        .form-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .form-group.full {
+            flex: 100%;
+        }
+
+        label {
+            display: block;
+            font-size: 0.78em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-2);
+            margin-bottom: 8px;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--s1);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.95em;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-dim);
+        }
+
+        input[type="number"]::placeholder {
+            color: var(--text-3);
+        }
+
+        select option {
+            background: #fff;
+            color: var(--text);
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .select-wrap::after {
+            content: "▾";
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-2);
+            pointer-events: none;
+            font-size: 0.85em;
+        }
+
+        .info-text {
+            font-size: 0.75em;
+            color: var(--text-2);
+            margin-top: 6px;
+            min-height: 18px;
+            transition: all 0.2s;
+        }
+
+        /* ── TENURE OPTIONS ── */
+        .tenure-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tenure-option {
+            padding: 10px 16px;
+            background: var(--s1);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .tenure-option:hover {
+            border-color: var(--primary-border);
+        }
+
+        .tenure-option.selected {
+            background: var(--primary-dim);
+            border-color: var(--primary);
+        }
+
+        .tenure-option input {
+            display: none;
+        }
+
+        .tenure-years {
+            font-size: 0.9em;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tenure-option.selected .tenure-years {
+            color: var(--primary);
+        }
+
+        .tenure-months {
+            font-size: 0.68em;
+            color: var(--text-3);
+            margin-top: 2px;
+        }
+
+        .tenure-option.selected .tenure-months {
+            color: var(--primary);
+            opacity: 0.7;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 4px 0 36px;
+        }
+
+        /* ── SUBMIT ── */
+        .submit-wrap {
+            padding-top: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1em;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(29, 78, 216, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ── HIDDEN ── */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ── INLINE ROW FOR SELECTS ── */
+        .inline-select-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .inline-select-row .form-group {
+            margin-bottom: 0;
+        }
+
+        /* ── FORM GROUP MARGIN ── */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            margin-bottom: 0;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .purpose-tiles {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .topbar {
+                padding: 14px 20px;
+            }
+
+            .page-wrap {
+                padding: 32px 16px 60px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .purpose-tiles {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrap">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1>Smart <span class="accent">Loan</span> Advisor</h1>
+            <p>Enter your financial details below. Our AI will evaluate your profile and recommend the best loan options
+                tailored to you.</p>
+        </div>
+
+        <form action="/predict" method="post" id="loanForm">
+
+            <!-- HIDDEN purpose select (controlled by tiles) -->
+            <select id="purpose" name="purpose" class="hidden" onchange="updateLoanType(); updateTenureOptions();">
+                <option value="">-- Select Purpose --</option>
+                <option value="buy_house">Buy a House/Flat</option>
+                <option value="build_house">Build/Construct a House</option>
+                <option value="buy_car">Buy a Car</option>
+                <option value="education">Education/Course Fees</option>
+                <option value="personal">Personal Needs</option>
+            </select>
+
+            <!-- STEP 1: Purpose -->
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">1</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">Step 1</div>
+                    <div class="step-heading">What do you need the loan for?</div>
+
+                    <div class="purpose-tiles">
+                        <div class="purpose-tile" id="tile_buy_house" onclick="selectPurpose('buy_house', this)">
+                            <div class="tile-icon">🏠</div>
+                            <div class="tile-label">Buy a House</div>
+                        </div>
+                        <div class="purpose-tile" id="tile_build_house" onclick="selectPurpose('build_house', this)">
+                            <div class="tile-icon">🏗️</div>
+                            <div class="tile-label">Build a House</div>
+                        </div>
+                        <div class="purpose-tile" id="tile_buy_car" onclick="selectPurpose('buy_car', this)">
+                            <div class="tile-icon">🚗</div>
+                            <div class="tile-label">Buy a Car</div>
+                        </div>
+                        <div class="purpose-tile" id="tile_education" onclick="selectPurpose('education', this)">
+                            <div class="tile-icon">🎓</div>
+                            <div class="tile-label">Education</div>
+                        </div>
+                        <div class="purpose-tile" id="tile_personal" onclick="selectPurpose('personal', this)">
+                            <div class="tile-icon">💳</div>
+                            <div class="tile-label">Personal Use</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="margin-bottom:0;">
+                        <div class="form-group">
+                            <label>Loan Type</label>
+                            <div class="select-wrap">
+                                <select id="loan_type" name="loan_type"
+                                    onchange="updateLoanType(); updateTenureOptions();">
+                                    <option value="auto">🤖 Auto-Suggest</option>
+                                    <option value="Home">🏠 Home Loan</option>
+                                    <option value="Home Construction">🏗️ Home Construction Loan</option>
+                                    <option value="Car">🚗 Car Loan</option>
+                                    <option value="Education">🎓 Education Loan</option>
+                                    <option value="Personal">💳 Personal Loan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="property_area_div" class="form-group hidden">
+                            <label>Property Area</label>
+                            <div class="select-wrap">
+                                <select name="property_area">
+                                    <option value="Urban">Urban</option>
+                                    <option value="Semiurban">Semi-urban</option>
+                                    <option value="Rural">Rural</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Loan Amount -->
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">2</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">Step 2</div>
+                    <div class="step-heading">How much do you need?</div>
+                    <div class="form-group" style="max-width:400px;">
+                        <label>Loan Amount (₹)</label>
+                        <input type="number" id="loan_amount" name="loan_amount" min="0" placeholder="e.g. 50,00,000"
+                            required oninput="validateAmount()">
+                        <p class="info-text" id="loan_amount_tip"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Tenure -->
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">3</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">Step 3</div>
+                    <div class="step-heading">Preferred repayment period</div>
+                    <p class="info-text" style="margin-bottom:14px;">Longer tenure = lower monthly EMI but more total
+                        interest paid.</p>
+                    <div class="tenure-options" id="tenureOptions">
+                        <label class="tenure-option selected">
+                            <input type="radio" name="tenure" value="0" checked onclick="selectTenure(this)">
+                            <div class="tenure-years">Auto</div>
+                            <div class="tenure-months">Recommended</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Personal Info -->
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">4</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">Step 4</div>
+                    <div class="step-heading">Personal information</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div class="select-wrap">
+                                <select name="gender" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Married</label>
+                            <div class="select-wrap">
+                                <select name="married" required>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Dependents</label>
+                            <div class="select-wrap">
+                                <select name="dependents" required>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3+">3+</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" id="education_group">
+                            <label>Education</label>
+                            <div class="select-wrap">
+                                <select name="education" id="education_field">
+                                    <option value="Graduate">Graduate</option>
+                                    <option value="Not Graduate">Not Graduate</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" id="self_employed_group">
+                            <label>Self Employed</label>
+                            <div class="select-wrap">
+                                <select name="self_employed" id="self_employed_field">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Income -->
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">5</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">Step 5</div>
+                    <div class="step-heading">Income &amp; savings</div>
+                    <div class="form-row">
+                        <div class="form-group" id="income_group">
+                            <label>Your Monthly Income (₹)</label>
+                            <input type="number" id="income" name="income" min="0" placeholder="e.g. 50,000">
+                        </div>
+                        <div class="form-group" id="co_income_group">
+                            <label id="co_income_label">Co-applicant Monthly Income (₹)</label>
+                            <input type="number" id="co_income" name="co_income" min="0"
+                                placeholder="Optional — enter 0 if none">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Available Savings (₹)</label>
+                            <input type="number" id="savings" name="savings" min="0" placeholder="Enter 0 if none"
+                                required>
+                            <p class="info-text">Up to 70% used as down payment; 30% kept as emergency fund.</p>
+                        </div>
+                        <div class="form-group hidden" id="collateral_group">
+                            <label>Collateral Property Value (₹) <span id="collateral_required"
+                                    style="color: var(--red); display: none;">*Required</span></label>
+                            <input type="number" id="collateral" name="collateral" min="0"
+                                placeholder="Optional — asset value as security">
+                            <p class="info-text" id="collateral_info">Property/asset value as loan security</p>
+                        </div>
+                    </div>
+
+                    <!-- Education: Course -->
+                    <div class="hidden" id="course_section">
+                        <div class="form-group" style="max-width:340px;">
+                            <label>Course Type</label>
+                            <div class="select-wrap">
+                                <select id="course" name="course">
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="MBA">MBA</option>
+                                    <option value="Medical">Medical</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <p class="info-text">Expected post-study income is estimated from course type.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 6: Liabilities -->
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">6</div>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">Step 6</div>
+                    <div class="step-heading">Existing liabilities</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Existing EMIs (₹ / month)</label>
+                            <input type="number" id="existing_emi" name="existing_emi" min="0" value="0"
+                                placeholder="Total of all current EMIs">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Active Loans</label>
+                            <div class="select-wrap">
+                                <select name="num_existing_loans">
+                                    <option value="0">None</option>
+                                    <option value="1">1 Loan</option>
+                                    <option value="2">2 Loans</option>
+                                    <option value="3">3+ Loans</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="submit-wrap" style="margin-top:8px;">
+                        <button type="submit" class="submit-btn">🔍 &nbsp;Get My Loan Recommendation →</button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        const tenureOptions = {
+            'Home': [
+                { months: 120, years: 10 },
+                { months: 180, years: 15 },
+                { months: 240, years: 20 },
+                { months: 300, years: 25 },
+                { months: 360, years: 30 }
+            ],
+            'Home Construction': [
+                { months: 120, years: 10 },
+                { months: 180, years: 15 },
+                { months: 240, years: 20 },
+                { months: 300, years: 25 },
+                { months: 360, years: 30 }
+            ],
+            'Car': [
+                { months: 12, years: 1 },
+                { months: 24, years: 2 },
+                { months: 36, years: 3 },
+                { months: 48, years: 4 },
+                { months: 60, years: 5 },
+                { months: 72, years: 6 }
+            ],
+            'Education': [
+                { months: 60, years: 5 },
+                { months: 84, years: 7 },
+                { months: 120, years: 10 },
+                { months: 180, years: 15 }
+            ],
+            'Personal': [
+                { months: 12, years: 1 },
+                { months: 24, years: 2 },
+                { months: 36, years: 3 },
+                { months: 48, years: 4 },
+                { months: 60, years: 5 },
+                { months: 72, years: 6 }
+            ]
+        };
+
+        function selectPurpose(value, el) {
+            document.querySelectorAll('.purpose-tile').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            const sel = document.getElementById('purpose');
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === value) { sel.selectedIndex = i; break; }
+            }
+            updateLoanType();
+            updateTenureOptions();
+        }
+
+        function updateLoanType() {
+            const purpose = document.getElementById('purpose').value;
+            const loanType = document.getElementById('loan_type');
+            const propDiv = document.getElementById('property_area_div');
+
+            const purposeToLoan = {
+                'buy_house': 'Home',
+                'build_house': 'Home Construction',
+                'buy_car': 'Car',
+                'education': 'Education',
+                'personal': 'Personal'
+            };
+
+            if (purposeToLoan[purpose]) {
+                const targetType = purposeToLoan[purpose];
+                for (let i = 0; i < loanType.options.length; i++) {
+                    if (loanType.options[i].value === targetType) { loanType.selectedIndex = i; break; }
+                }
+            }
+
+            const isHome = purpose === 'buy_house' || purpose === 'build_house' || loanType.value === 'Home' || loanType.value === 'Home Construction';
+            if (propDiv) { propDiv.classList.toggle('hidden', !isHome); propDiv.style.display = isHome ? 'block' : 'none'; }
+
+            const courseSection = document.getElementById('course_section');
+            const educationGroup = document.getElementById('education_group');
+            const selfEmployedGroup = document.getElementById('self_employed_group');
+            const incomeGroup = document.getElementById('income_group');
+            const coIncomeGroup = document.getElementById('co_income_group');
+            const coIncomeLabel = document.getElementById('co_income_label');
+            const incomeField = document.getElementById('income');
+            const educationField = document.getElementById('education_field');
+            const selfEmployedField = document.getElementById('self_employed_field');
+            const collateralGroup = document.getElementById('collateral_group');
+            const coIncomeField = document.getElementById('co_income');
+
+            if (purpose === 'education' || loanType.value === 'Education') {
+                if (collateralGroup) { collateralGroup.classList.remove('hidden'); collateralGroup.style.display = 'block'; }
+                if (courseSection) { courseSection.classList.remove('hidden'); courseSection.style.display = 'block'; }
+                if (educationGroup) { educationGroup.classList.add('hidden'); educationGroup.style.display = 'none'; }
+                if (selfEmployedGroup) { selfEmployedGroup.classList.add('hidden'); selfEmployedGroup.style.display = 'none'; }
+                if (incomeGroup) { incomeGroup.classList.add('hidden'); incomeGroup.style.display = 'none'; if (incomeField) incomeField.value = ''; }
+                if (coIncomeLabel) coIncomeLabel.innerHTML = 'Parent/Guardian Monthly Income (₹) <span style="color: var(--red);">*</span>';
+                if (coIncomeField) { coIncomeField.setAttribute('required', 'required'); coIncomeField.placeholder = 'Mandatory for Education Loan'; }
+                if (incomeField) incomeField.removeAttribute('required');
+                if (educationField) educationField.removeAttribute('required');
+                if (selfEmployedField) selfEmployedField.removeAttribute('required');
+            } else {
+                if (collateralGroup) { collateralGroup.classList.add('hidden'); collateralGroup.style.display = 'none'; }
+                if (courseSection) { courseSection.classList.add('hidden'); courseSection.style.display = 'none'; }
+                if (educationGroup) { educationGroup.classList.remove('hidden'); educationGroup.style.display = 'block'; }
+                if (selfEmployedGroup) { selfEmployedGroup.classList.remove('hidden'); selfEmployedGroup.style.display = 'block'; }
+                if (incomeGroup) { incomeGroup.classList.remove('hidden'); incomeGroup.style.display = 'block'; }
+                if (coIncomeLabel) coIncomeLabel.textContent = 'Co-applicant Monthly Income (₹)';
+                if (coIncomeField) { coIncomeField.removeAttribute('required'); coIncomeField.placeholder = 'Optional — enter 0 if none'; }
+                if (incomeField) incomeField.setAttribute('required', 'required');
+                if (educationField) educationField.setAttribute('required', 'required');
+                if (selfEmployedField) selfEmployedField.setAttribute('required', 'required');
+            }
+
+            validateAmount();
+            updateTenureOptions();
+        }
+
+        function validateAmount() {
+            const purpose = document.getElementById('purpose').value;
+            const loanType = document.getElementById('loan_type').value;
+            const loanAmountField = document.getElementById('loan_amount');
+            const loanTip = document.getElementById('loan_amount_tip');
+
+            const isPersonal = (purpose === 'personal' || loanType === 'Personal');
+            const isCar = (purpose === 'buy_car' || loanType === 'Car');
+            const isHome = (purpose === 'buy_house' || purpose === 'build_house' || loanType === 'Home' || loanType === 'Home Construction');
+            const isEducation = (purpose === 'education' || loanType === 'Education');
+            const amount = parseFloat(loanAmountField.value) || 0;
+
+            if (isPersonal) {
+                if (amount > 3200000) {
+                    loanTip.innerHTML = "<strong style='color: var(--red);'>⚠️ Max limit for Personal Loans is ₹32,00,000</strong>";
+                    loanAmountField.style.borderColor = "var(--red)";
+                } else {
+                    loanTip.innerHTML = "<span style='color: var(--gold);'>ℹ️ Personal Loans are capped at ₹32 Lakhs</span>";
+                    loanAmountField.style.borderColor = "var(--border)";
+                }
+            } else if (isCar) {
+                if (amount > 5000000) {
+                    loanTip.innerHTML = "<strong style='color: var(--red);'>⚠️ Max limit for Car Loans is ₹50,00,000</strong>";
+                    loanAmountField.style.borderColor = "var(--red)";
+                } else {
+                    loanTip.innerHTML = "<span style='color: var(--gold);'>ℹ️ Car Loans are capped at ₹50 Lakhs</span>";
+                    loanAmountField.style.borderColor = "var(--border)";
+                }
+            } else if (isHome) {
+                if (amount > 100000000) {
+                    loanTip.innerHTML = "<strong style='color: var(--red);'>⚠️ Max limit for Home Loans is ₹10,00,00,000 (₹10 Crore)</strong>";
+                    loanAmountField.style.borderColor = "var(--red)";
+                } else {
+                    loanTip.innerHTML = "<span style='color: var(--gold);'>ℹ️ Home Loans are capped at ₹10 Crore</span>";
+                    loanAmountField.style.borderColor = "var(--border)";
+                }
+            } else if (isEducation) {
+                if (amount > 15000000) {
+                    loanTip.innerHTML = "<strong style='color: var(--red);'>⚠️ Max limit for Education Loans is ₹1,50,00,000 (₹1.5 Crore)</strong>";
+                    loanAmountField.style.borderColor = "var(--red)";
+                } else {
+                    loanTip.innerHTML = "<span style='color: var(--gold);'>ℹ️ Education Loans are capped at ₹1.5 Crore</span>";
+                    loanAmountField.style.borderColor = "var(--border)";
+                }
+            } else {
+                loanTip.innerHTML = "";
+                loanAmountField.style.borderColor = "";
+            }
+
+            updateCollateralRequirement();
+        }
+
+        function updateCollateralRequirement() {
+            const purpose = document.getElementById('purpose').value;
+            const loanType = document.getElementById('loan_type').value;
+            const isEducation = (purpose === 'education' || loanType === 'Education');
+            const collateralField = document.getElementById('collateral');
+            const collateralRequired = document.getElementById('collateral_required');
+            const collateralInfo = document.getElementById('collateral_info');
+            const coIncomeField = document.getElementById('co_income');
+            const loanAmountField = document.getElementById('loan_amount');
+
+            if (!isEducation) {
+                if (collateralField) collateralField.removeAttribute('required');
+                if (collateralRequired) collateralRequired.style.display = 'none';
+                if (collateralInfo) collateralInfo.innerHTML = 'Property/asset value as loan security';
+                if (loanAmountField) loanAmountField.setCustomValidity('');
+                return;
+            }
+
+            const coIncome = parseFloat(coIncomeField.value) || 0;
+            const loanAmount = parseFloat(loanAmountField.value) || 0;
+            const collateralValue = parseFloat(collateralField.value) || 0;
+
+            let isRequired = false;
+            let message = 'Property/asset value as loan security';
+            let color = 'var(--text-2)';
+
+            if (loanAmount > 15000000) {
+                isRequired = true;
+                message = '❌ Max Education Loan limit is ₹1.5 Crore';
+                color = 'var(--red)';
+                loanAmountField.setCustomValidity('Maximum Education Loan limit is 1.5 Crores');
+                loanAmountField.reportValidity();
+            } else {
+                loanAmountField.setCustomValidity('');
+                if (coIncome < 10000 && coIncomeField.value !== '') {
+                    isRequired = true;
+                    message = '⚠️ Required — parent income is low';
+                    color = 'var(--red)';
+                } else if (loanAmount >= 5000000) {
+                    isRequired = true;
+                    const minC = loanAmount * 0.50;
+                    message = collateralValue > 0
+                        ? (collateralValue < minC ? `⚠️ Min value ₹${minC.toLocaleString()} (50%)` : '✅ Collateral is sufficient')
+                        : '⚠️ Required above ₹50L (min 50–100% value)';
+                    color = collateralValue >= minC ? 'var(--teal)' : 'var(--red)';
+                } else if (loanAmount >= 2000000) {
+                    isRequired = true;
+                    const minC = loanAmount * 0.25;
+                    message = collateralValue > 0
+                        ? (collateralValue < minC ? `⚠️ Min value ₹${minC.toLocaleString()} (25%)` : '✅ Collateral is sufficient')
+                        : '⚠️ Required above ₹20L (min 25–50% value)';
+                    color = collateralValue >= minC ? 'var(--teal)' : 'var(--red)';
+                } else if (loanAmount >= 750000) {
+                    isRequired = true;
+                    const minC = loanAmount * 0.10;
+                    message = collateralValue > 0
+                        ? (collateralValue < minC ? `⚠️ Min value ₹${minC.toLocaleString()} (10%)` : '✅ Collateral is sufficient')
+                        : '⚠️ Required above ₹7.5L (min 10–25% value)';
+                    color = collateralValue >= minC ? 'var(--teal)' : 'var(--red)';
+                }
+            }
+
+            if (isRequired) {
+                collateralField.setAttribute('required', 'required');
+                if (collateralRequired) collateralRequired.style.display = 'inline';
+                if (collateralInfo) collateralInfo.innerHTML = `<strong style='color:${color};'>${message}</strong>`;
+            } else {
+                collateralField.removeAttribute('required');
+                if (collateralRequired) collateralRequired.style.display = 'none';
+                if (collateralInfo) collateralInfo.innerHTML = 'Property/asset value as loan security';
+            }
+        }
+
+        function updateTenureOptions() {
+            let loanType = document.getElementById('loan_type').value;
+            const purpose = document.getElementById('purpose').value;
+
+            if (loanType === 'auto') {
+                const purposeToLoan = {
+                    'buy_house': 'Home',
+                    'build_house': 'Home Construction',
+                    'buy_car': 'Car',
+                    'education': 'Education',
+                    'personal': 'Personal'
+                };
+                loanType = purposeToLoan[purpose] || 'Personal';
+            }
+
+            const container = document.getElementById('tenureOptions');
+            const options = tenureOptions[loanType] || tenureOptions['Personal'];
+
+            let html = `<label class='tenure-option selected'>
+                <input type='radio' name='tenure' value='0' checked onclick='selectTenure(this)'>
+                <div class='tenure-years'>Auto</div>
+                <div class='tenure-months'>Recommended</div>
+            </label>`;
+
+            options.forEach(opt => {
+                html += `<label class='tenure-option'>
+                    <input type='radio' name='tenure' value='${opt.months}' onclick='selectTenure(this)'>
+                    <div class='tenure-years'>${opt.years}Y</div>
+                    <div class='tenure-months'>${opt.months}mo</div>
+                </label>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectTenure(input) {
+            document.querySelectorAll('.tenure-option').forEach(opt => opt.classList.remove('selected'));
+            input.parentElement.classList.add('selected');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const coIncomeField = document.getElementById('co_income');
+            const loanAmountField = document.getElementById('loan_amount');
+            const collateralField = document.getElementById('collateral');
+            if (coIncomeField) coIncomeField.addEventListener('input', updateCollateralRequirement);
+            if (loanAmountField) loanAmountField.addEventListener('input', updateCollateralRequirement);
+            if (collateralField) collateralField.addEventListener('input', updateCollateralRequirement);
+            updateLoanType();
+        });
+
+        // Prevent scroll on number inputs
+        document.addEventListener('wheel', function (e) {
+            if (document.activeElement.type === 'number') {
+                e.preventDefault();
+                document.activeElement.blur();
+            }
+        }, { passive: false });
+    </script>
+</body>
+
+</html>

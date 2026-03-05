@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F3F5FA;
+            --s1: #FFFFFF;
+            --s2: #FFFFFF;
+            --s3: #EEF1F8;
+            --primary: #1D4ED8;
+            --primary-dim: rgba(29, 78, 216, 0.08);
+            --primary-border: rgba(29, 78, 216, 0.2);
+            --gold: #D97706;
+            --gold-dim: rgba(217, 119, 6, 0.08);
+            --gold-border: rgba(217, 119, 6, 0.3);
+            --teal: #059669;
+            --teal-dim: rgba(5, 150, 105, 0.08);
+            --teal-border: rgba(5, 150, 105, 0.3);
+            --red: #DC2626;
+            --red-dim: rgba(220, 38, 38, 0.08);
+            --red-border: rgba(220, 38, 38, 0.3);
+            --orange: #D97706;
+            --orange-dim: rgba(217, 119, 6, 0.08);
+            --text: #111827;
+            --text-2: #6B7280;
+            --text-3: #9CA3AF;
+            --border: rgba(0, 0, 0, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 15% 0%, rgba(29, 78, 216, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 100%, rgba(5, 150, 105, 0.04) 0%, transparent 55%);
+        }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            border-bottom: 1px solid var(--border);
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .topbar-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), #1E3A8A);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+
+        .topbar-brand {
+            font-size: 1.1em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .topbar-brand span {
+            color: var(--primary);
+        }
+
+        .topbar-tag {
+            margin-left: auto;
+            font-size: 0.72em;
+            color: var(--text-2);
+            background: var(--s2);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* ── LAYOUT ── */
+        .page-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── HERO ── */
+        .result-hero {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 32px;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .prob-gauge {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            flex-shrink: 0;
+        }
+
+        .prob-gauge svg {
+            width: 130px;
+            height: 130px;
+            transform: rotate(-90deg);
+        }
+
+        .prob-gauge circle.track {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 10;
+        }
+
+        .prob-gauge circle.fill {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .prob-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .prob-value {
+            font-size: 1.8em;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .prob-label {
+            font-size: 0.62em;
+            color: var(--text-2);
+            font-weight: 500;
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .hero-right {}
+
+        .decision-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .decision-tag.approved {
+            background: var(--teal-dim);
+            color: var(--teal);
+            border: 1px solid var(--teal-border);
+        }
+
+        .decision-tag.partial {
+            background: var(--orange-dim);
+            color: var(--orange);
+            border: 1px solid rgba(255, 138, 0, 0.3);
+        }
+
+        .decision-tag.rejected {
+            background: var(--red-dim);
+            color: var(--red);
+            border: 1px solid var(--red-border);
+        }
+
+        .hero-decision-text {
+            font-size: 1.9em;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-label {
+            font-size: 0.72em;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-2);
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-value {
+            font-size: 1.2em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-stat-value.gold {
+            color: var(--gold);
+        }
+
+        .hero-stat-value.teal {
+            color: var(--teal);
+        }
+
+        .hero-stat-value.red {
+            color: var(--red);
+        }
+
+        .hero-stat-value.orange {
+            color: var(--orange);
+        }
+
+        /* ── SECTION ── */
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-dim);
+            border: 1px solid var(--primary-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+        }
+
+        .section-title {
+            font-size: 0.78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-2);
+        }
+
+        /* ── ADVICE FEED ── */
+        .advice-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .advice-card {
+            display: flex;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: 10px;
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-left: 3px solid transparent;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .advice-card.type-info {
+            border-left-color: var(--gold);
+        }
+
+        .advice-card.type-warn {
+            border-left-color: var(--orange);
+        }
+
+        .advice-card.type-ok {
+            border-left-color: var(--teal);
+        }
+
+        .advice-card.type-danger {
+            border-left-color: var(--red);
+        }
+
+        .advice-icon {
+            font-size: 1.2em;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .advice-label {
+            font-size: 0.7em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-2);
+            margin-bottom: 4px;
+        }
+
+        .advice-body {
+            font-size: 0.88em;
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        /* ── TENURE GRID ── */
+        .tenure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+        }
+
+        .tenure-card {
+            background: var(--s1);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .tenure-card:hover {
+            border-color: var(--primary-border);
+            background: var(--primary-dim);
+        }
+
+        .tenure-card.is-selected {
+            border-color: var(--teal);
+            background: var(--teal-dim);
+        }
+
+        .tenure-card.is-optimal {
+            border-color: var(--gold);
+            background: var(--gold-dim);
+        }
+
+        .tc-years {
+            font-size: 1.3em;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .tenure-card.is-selected .tc-years {
+            color: var(--teal);
+        }
+
+        .tenure-card.is-optimal .tc-years {
+            color: var(--gold);
+        }
+
+        .tc-emi {
+            font-size: 0.88em;
+            font-weight: 600;
+            margin: 6px 0 4px;
+        }
+
+        .tc-interest {
+            font-size: 0.72em;
+            color: var(--text-2);
+        }
+
+        .tc-badge {
+            display: inline-block;
+            font-size: 0.62em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        .badge-selected {
+            background: var(--teal-dim);
+            color: var(--teal);
+        }
+
+        .badge-optimal {
+            background: var(--gold-dim);
+            color: var(--gold);
+        }
+
+        /* ── BANK TABLE ── */
+        .bank-table-wrap {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.7em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-2);
+            background: var(--s3);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 15px 18px;
+            font-size: 0.88em;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: var(--bg);
+        }
+
+        tr.best-row td {
+            background: var(--gold-dim);
+        }
+
+        .best-badge {
+            display: inline-block;
+            font-size: 0.65em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--gold-dim);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+            margin-left: 8px;
+        }
+
+        .bank-reason {
+            margin-top: 14px;
+            padding: 14px 18px;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-border);
+            border-radius: 10px;
+            font-size: 0.82em;
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        .note-text {
+            font-size: 0.72em;
+            color: var(--text-3);
+            margin-top: 10px;
+        }
+
+        /* ── BACK BTN ── */
+        .back-wrap {
+            margin-top: 48px;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            background: transparent;
+            border: 1.5px solid var(--primary-border);
+            border-radius: 8px;
+            color: var(--primary);
+            font-size: 0.9em;
+            font-weight: 600;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dim);
+            border-color: var(--primary);
+            transform: translateX(-3px);
+        }
+
+        /* ── SAVINGS PANEL ── */
+        .savings-panel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .savings-item {
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 16px;
+            text-align: center;
+        }
+
+        .savings-label {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-2);
+            margin-bottom: 8px;
+        }
+
+        .savings-value {
+            font-size: 1.25em;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .savings-value.gold {
+            color: var(--gold);
+        }
+
+        .savings-value.teal {
+            color: var(--teal);
+        }
+
+        .savings-value.muted {
+            color: var(--text-2);
+        }
+
+        .hidden-form {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .result-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .prob-gauge {
+                margin: 0 auto;
+            }
+
+            .savings-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 14px 20px;
+            }
+
+            .page-wrap {
+                padding: 32px 16px 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrap">
+
+        <!-- ── HERO ── -->
+        <div class="result-hero">
+            <!-- Probability Gauge -->
+            <div class="prob-gauge">
+                {% set r = 55 %}
+                {% set circ = 2 * 3.14159 * r %}
+                {% set dash = (approval_prob / 100) * circ %}
+                {% set gap = circ - dash %}
+                {% set clr = '#00C9A7' if approval_prob >= 70 else ('#FF8A00' if approval_prob >= 50 else '#FF4655') %}
+
+                <svg viewBox="0 0 130 130">
+                    <circle class="track" cx="65" cy="65" r="{{ r }}" />
+                    <circle class="fill" cx="65" cy="65" r="{{ r }}" stroke="{{ clr }}"
+                        stroke-dasharray="{{ dash }} {{ gap }}" stroke-dashoffset="0" />
+                </svg>
+                <div class="prob-inner">
+                    <div class="prob-value" style="color: {{ clr }};">{{ approval_prob }}%</div>
+                    <div class="prob-label">Approval</div>
+                </div>
+            </div>
+
+            <!-- Decision + Stats -->
+            <div class="hero-right">
+                {% if decision == 'Likely Approved' %}
+                <div class="decision-tag approved">✅ Likely Approved</div>
+                {% elif decision == 'Eligible for Lower Amount Only' %}
+                <div class="decision-tag partial">⚡ Lower Amount Eligible</div>
+                {% else %}
+                <div class="decision-tag rejected">❌ High Risk of Rejection</div>
+                {% endif %}
+
+                <div class="hero-decision-text">{{ decision }}</div>
+
+                <div class="hero-stats">
+                    <div>
+                        <div class="hero-stat-label">Monthly EMI</div>
+                        <div class="hero-stat-value gold">₹{{ emi | indian_format }}</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-label">Eligible Loan</div>
+                        <div class="hero-stat-value teal">₹{{ max_eligible_loan | indian_format }}</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-label">Risk Profile</div>
+                        <div
+                            class="hero-stat-value {% if risk == 'Low Risk' %}teal{% elif risk == 'Moderate Risk' %}orange{% else %}red{% endif %}">
+                            {{ risk }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── ADVICE ── -->
+        {% if advice %}
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">💡</div>
+                <div class="section-title">Smart Advice &amp; Strategy</div>
+            </div>
+            <div class="advice-feed">
+
+                <div class="advice-card type-info">
+                    <div class="advice-icon">🎯</div>
+                    <div>
+                        <div class="advice-label">Loan Type</div>
+                        <div class="advice-body"><strong>{{ loan_type }} Loan</strong> is recommended based on your
+                            purpose.</div>
+                    </div>
+                </div>
+
+                <div class="advice-card type-info">
+                    <div class="advice-icon">💰</div>
+                    <div>
+                        <div class="advice-label">Savings Strategy</div>
+                        <div class="advice-body">
+                            Use <strong>₹{{ savings_split.downpayment | indian_format }}</strong> as down payment
+                            and take a loan for the remaining <strong>₹{{ savings_split.loan | indian_format
+                                }}</strong>.
+                            <br><span style="color: var(--text-2); font-size:0.9em;">(Keeping ₹{{
+                                savings_split.emergency_fund | indian_format }} as emergency fund)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="advice-card type-info">
+                    <div class="advice-icon">📅</div>
+                    <div>
+                        <div class="advice-label">Tenure</div>
+                        <div class="advice-body">{{ tenure_advice }}</div>
+                    </div>
+                </div>
+
+                {% for item in advice %}
+                {% set is_warn = '⚠️' in item %}
+                {% set is_ok = '✅' in item %}
+                <div class="advice-card {% if is_ok %}type-ok{% elif is_warn %}type-warn{% else %}type-info{% endif %}">
+                    <div class="advice-icon">{% if is_ok %}✅{% elif is_warn %}⚠️{% else %}ℹ️{% endif %}</div>
+                    <div>
+                        <div class="advice-label">{% if is_ok %}Note{% elif is_warn %}Warning{% else %}Info{% endif %}
+                        </div>
+                        <div class="advice-body">{{ item | replace('⚠️ ', '') | replace('✅ ', '') }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ── TENURE COMPARISON ── -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">⏳</div>
+                <div class="section-title">Tenure Comparison</div>
+            </div>
+            <p style="font-size:0.8em; color: var(--text-2); margin-bottom:14px;">Click any option to instantly
+                recalculate your plan.</p>
+            <div class="tenure-grid">
+                {% for item in tenure_comparison %}
+                <div onclick="updateTenure({{ item.months }})"
+                    class="tenure-card {% if item.is_selected %}is-selected{% endif %} {% if item.is_optimal %}is-optimal{% endif %}">
+                    <div class="tc-years">{{ item.years }}Y</div>
+                    <div class="tc-emi">₹{{ item.emi | indian_format }}<small
+                            style="font-weight:400; color: var(--text-2);">/mo</small></div>
+                    <div class="tc-interest">Interest: ₹{{ item.total_interest | indian_format }}</div>
+                    {% if item.is_selected %}<span class="tc-badge badge-selected">Selected</span>{% endif %}
+                    {% if item.is_optimal %}<span class="tc-badge badge-optimal">Best</span>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ── BANK TABLE ── -->
+        {% if bank_recommendations %}
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🏦</div>
+                <div class="section-title">Best Bank Recommendations</div>
+            </div>
+            <div class="bank-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bank</th>
+                            <th>Interest Rate</th>
+                            <th>Monthly EMI</th>
+                            <th>Total Interest</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bank in bank_recommendations %}
+                        <tr {% if best_bank and bank.name==best_bank.name %}class="best-row" {% endif %}>
+                            <td>
+                                {{ bank.name }}
+                                {% if best_bank and bank.name == best_bank.name %}
+                                <span class="best-badge">Best</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ bank.rate }}%</td>
+                            <td style="font-weight:600;">₹{{ bank.emi | indian_format }}</td>
+                            <td style="color: var(--text-2);">₹{{ bank.total_interest | indian_format }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if bank_reason %}
+            <div class="bank-reason">💡 {{ bank_reason }}</div>
+            {% endif %}
+            <div class="note-text">* Based on your selected tenure and current market rates.</div>
+        </div>
+        {% endif %}
+
+        <!-- ── BACK ── -->
+        <div class="back-wrap">
+            <a href="/" class="back-btn">← Try a Different Scenario</a>
+        </div>
+
+    </div>
+
+    <!-- Hidden re-submit form for tenure clicks -->
+    <form id="recalcForm" action="/predict" method="POST" class="hidden-form">
+        {% for key, value in original_input.items() %}
+        {% if key != 'tenure' %}
+        <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endif %}
+        {% endfor %}
+        <input type="hidden" name="tenure" id="hiddenTenure" value="">
+    </form>
+
+    <script>
+        function updateTenure(months) {
+            document.getElementById('hiddenTenure').value = months;
+            document.getElementById('recalcForm').submit();
+        }
+    </script>
+
+</body>
+
+</html>

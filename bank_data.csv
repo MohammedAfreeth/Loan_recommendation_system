@@ -1,0 +1,21 @@
+Bank,Loan_Type,Interest_Rate,Tenure_Months
+SBI,Home,8.5,360
+SBI,Home Construction,9.0,240
+SBI,Car,9.0,84
+SBI,Education,8.2,120
+SBI,Personal,10.0,60
+HDFC,Home,8.7,300
+HDFC,Home Construction,9.2,240
+HDFC,Car,9.2,84
+HDFC,Education,8.5,120
+HDFC,Personal,9.8,60
+ICICI,Home,8.9,300
+ICICI,Home Construction,9.4,240
+ICICI,Car,9.5,84
+ICICI,Education,8.8,120
+ICICI,Personal,9.5,60
+Axis,Home,9.0,240
+Axis,Home Construction,9.5,180
+Axis,Car,9.8,84
+Axis,Education,9.0,120
+Axis,Personal,10.2,60
